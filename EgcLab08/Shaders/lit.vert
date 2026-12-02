@@ -34,12 +34,10 @@ void main()
     vec3 N = normalize(uNormalMatrix * aNormal);    // normala in world space, de lungime 1
     vec3 base = aColor * uTint.rgb;                 // culoarea proprie a suprafetei
 
-    // TODO 8.1: componenta ambientala si componenta difuza (Lambert), sectiunea 4.2
-    //   L = directia spre lumina, normalizata (din P spre uLightPos);
-    //   diffuse = max(dot(N, L), 0.0);
-    //   color = uKa * base + uKd * diffuse * base * uLightColor.
-    //   Pana atunci, culoarea nu depinde de lumina:
-    vec3 color = base;
+// TODO 8.1: componenta ambientala si componenta difuza (Lambert)
+    vec3 L = normalize(uLightPos - P);
+    float diffuse = max(dot(N, L), 0.0);
+    vec3 color = uKa * base + uKd * diffuse * base * uLightColor;
 
     // TODO 8.3: componenta speculara (Phong), sectiunea 4.3
     //   V = directia spre privitor (uViewPos), R = reflect(-L, N);
